@@ -57,7 +57,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEZGQzkwNzk1MTAxMTQ2QTEKUldTaFJoRVFsUWZKL3hmcExGaVBuYk9mRzM1Q2lha2M3b3RMN3J0UkYwdDZPTXRuR3gvUngwaWkK",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDlBQTVGQURCMDREMzNDMDUKUldRRlBOTUUyL3FsbWlwamRXcVhFc2tDUnh6VE5zN202RlYyTHZvcnMwR0hHd1g1bENpSmc1aCsK",
       "endpoints": [
         "https://github.com/AaronKamp/shcm/releases/latest/download/latest.json"
       ],
