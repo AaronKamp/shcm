@@ -5,6 +5,7 @@ import { emitCredentialsUpdated, hasSecret, setSecret, type SecretKind } from '.
 import { BackupSettings } from './BackupSettings';
 import { ScreensaverSettings } from './screensaver/ScreensaverSettings';
 import { ShortcutSettings } from './ShortcutSettings';
+import { VoiceOverlaySettings } from './VoiceOverlaySettings';
 import { WakeWordSettings } from './WakeWordSettings';
 
 interface Field {
@@ -118,6 +119,7 @@ export function IntegrationSettings({ onClose }: Props) {
           </button>
         </header>
         <ShortcutSettings />
+        <VoiceOverlaySettings />
         <WakeWordSettings />
         <ScreensaverSettings onPreview={onClose} />
         <h3 className="mb-1 text-sm font-semibold text-slate-200">Integrations</h3>

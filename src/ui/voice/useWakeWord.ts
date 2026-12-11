@@ -4,6 +4,7 @@ import { getCurrentWindow } from '@tauri-apps/api/window';
 import { useEffect, useRef } from 'react';
 import { errorMessage } from '../../core/DeviceProvider';
 import { inTauri } from '../../platform/window';
+import { useAppPrefsStore } from '../../state/appPrefsStore';
 import { setWakeStatus, useWakeStore } from '../../state/wakeStore';
 import { WakeWordListener } from '../../voice/wakeword/WakeWordListener';
 
@@ -21,7 +22,10 @@ interface WakePayload {
  * native side which window should answer — only that tiny signal crosses IPC.
  */
 export function useWakeWordListener(): void {
-  const enabled = useWakeStore((s) => s.enabled);
+  const wakeOn = useWakeStore((s) => s.enabled);
+  // Nothing answers a wake word with the voice overlay off, so don't listen.
+  const overlayOn = useAppPrefsStore((s) => s.voiceOverlay);
+  const enabled = wakeOn && overlayOn;
   useEffect(() => {
     if (!enabled || !inTauri()) {
       setWakeStatus('off');
