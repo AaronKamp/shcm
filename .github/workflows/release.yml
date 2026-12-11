@@ -33,6 +33,22 @@ jobs:
             echo "::error::Put the updater public key in src-tauri/tauri.conf.json (plugins.updater.pubkey)."; exit 1
           fi
 
+      # Secrets pasted into GitHub's form easily pick up a trailing newline or
+      # space, which the Tauri CLI treats as part of the password. Trim both,
+      # and log only lengths so a mismatch can be diagnosed without the values.
+      - name: Normalize signing secrets
+        shell: bash
+        env:
+          KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          PW: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          trim() { local s="$1"; s="${s#"${s%%[![:space:]]*}"}"; s="${s%"${s##*[![:space:]]}"}"; printf '%s' "$s"; }
+          key=$(trim "$KEY"); pw=$(trim "$PW")
+          echo "Private key: ${#KEY} chars, ${#key} after trimming."
+          echo "Password: ${#PW} chars, ${#pw} after trimming."
+          { echo "TAURI_SIGNING_PRIVATE_KEY<<EOF_KEY"; echo "$key"; echo "EOF_KEY"
+            echo "TAURI_SIGNING_PRIVATE_KEY_PASSWORD<<EOF_PW"; echo "$pw"; echo "EOF_PW"; } >> "$GITHUB_ENV"
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -52,9 +68,8 @@ jobs:
 
       - uses: tauri-apps/tauri-action@v0
         env:
+          # The signing key and password come from the trimmed values in GITHUB_ENV.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
-          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
           tagName: v${{ steps.version.outputs.version }}
           releaseName: Smart Home Command v${{ steps.version.outputs.version }}
