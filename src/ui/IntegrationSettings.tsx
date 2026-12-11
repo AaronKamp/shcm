@@ -5,6 +5,7 @@ import { emitCredentialsUpdated, hasSecret, setSecret, type SecretKind } from '.
 import { BackupSettings } from './BackupSettings';
 import { ScreensaverSettings } from './screensaver/ScreensaverSettings';
 import { ShortcutSettings } from './ShortcutSettings';
+import { UpdateSettings } from './UpdateSettings';
 import { VoiceOverlaySettings } from './VoiceOverlaySettings';
 import { WakeWordSettings } from './WakeWordSettings';
 
@@ -122,6 +123,7 @@ export function IntegrationSettings({ onClose }: Props) {
         <VoiceOverlaySettings />
         <WakeWordSettings />
         <ScreensaverSettings onPreview={onClose} />
+        <UpdateSettings />
         <h3 className="mb-1 text-sm font-semibold text-slate-200">Integrations</h3>
         <p className="mb-4 text-xs text-slate-400">
           Stored in the system credential store. Values can't be viewed after saving — leave a field blank to keep it.

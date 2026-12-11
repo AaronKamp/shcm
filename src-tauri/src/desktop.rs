@@ -92,6 +92,8 @@ fn voice_wake<R: Runtime>(app: AppHandle<R>) {
 pub fn configure<R: Runtime>(builder: Builder<R>) -> Builder<R> {
     builder
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .plugin(tauri_plugin_process::init())
         .manage(crate::photos::PhotoIndex::default())
         .manage(crate::backup::BackupState::default())
         .register_asynchronous_uri_scheme_protocol(crate::photos::SCHEME, |ctx, request, responder| {
