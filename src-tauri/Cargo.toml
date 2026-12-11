@@ -1,6 +1,6 @@
 [package]
 name = "shcm"
-version = "0.1.4"
+version = "0.2.0"
 description = "Smart Home Command & Gemini Voice Overlay"
 edition = "2021"
 
@@ -41,6 +41,9 @@ tauri-plugin-dialog = "2"
 argon2 = "0.6.0"
 chacha20poly1305 = "0.11.0"
 zeroize = "1"
+# Self-update from GitHub Releases (latest.json), and relaunch after installing.
+tauri-plugin-updater = "2"
+tauri-plugin-process = "2"
 
 [dev-dependencies]
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "io-util"] }

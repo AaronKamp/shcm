@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { getVoiceSession } from '../../app/voice';
 import { errorMessage } from '../../core/DeviceProvider';
 import { hasSecret } from '../../platform/secrets';
+import { useAppPrefsStore } from '../../state/appPrefsStore';
 import { setVoice, useVoiceStore, type VoiceStatus } from '../../state/voiceStore';
 import { GeminiKeyForm } from './GeminiKeyForm';
 import { useShortcutStore } from '../../state/shortcutStore';
@@ -22,11 +23,24 @@ const STATUS_LABEL: Record<VoiceStatus, string> = {
 };
 
 /**
+ * The voice pill, unless turned off in Settings. Turning it off unmounts the
+ * pill (so push-to-talk and wake answers stop) and ends any live session.
+ */
+export function VoiceOverlay() {
+  const enabled = useAppPrefsStore((s) => s.voiceOverlay);
+  useEffect(() => {
+    if (enabled) return;
+    if (useVoiceStore.getState().status !== 'off') void getVoiceSession()?.shutdown(true);
+  }, [enabled]);
+  return enabled ? <VoicePill /> : null;
+}
+
+/**
  * Floating voice pill: a mic "wake" button that toggles hands-free mode, plus
  * the waveform, live transcript and last action while a session is active.
  * Push-to-talk (hold) works from the keyboard and the global Tauri shortcut.
  */
-export function VoiceOverlay() {
+function VoicePill() {
   const session = getVoiceSession();
   usePushToTalk(session);
   const pttLabel = useShortcutStore((s) => s.ptt);

@@ -1,4 +1,5 @@
 import { AudioLines } from 'lucide-react';
+import { useAppPrefsStore } from '../state/appPrefsStore';
 import { setWakeEnabled, useWakeStore, type WakeStatus } from '../state/wakeStore';
 
 const STATUS: Record<WakeStatus, string> = {
@@ -13,6 +14,7 @@ export function WakeWordSettings() {
   const enabled = useWakeStore((s) => s.enabled);
   const status = useWakeStore((s) => s.status);
   const error = useWakeStore((s) => s.error);
+  const overlayOn = useAppPrefsStore((s) => s.voiceOverlay);
 
   return (
     <section className="mb-4 rounded-xl border border-line bg-panel p-3" aria-label="Wake word">
@@ -22,7 +24,7 @@ export function WakeWordSettings() {
             <AudioLines className="h-4 w-4 text-slate-400" aria-hidden /> Wake word
           </span>
           <span className={`block text-xs ${status === 'error' ? 'text-bad' : 'text-slate-500'}`}>
-            {STATUS[status]}
+            {enabled && !overlayOn ? 'Paused: voice overlay is off' : STATUS[status]}
             {error ? `: ${error}` : ''}
           </span>
         </span>

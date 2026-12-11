@@ -15,6 +15,7 @@ import { PipLayer } from './PipLayer';
 import { ProviderStatusPills } from './ProviderStatusPills';
 import { VoiceOverlay } from './voice/VoiceOverlay';
 import { useWakeWordListener } from './voice/useWakeWord';
+import { useAutoUpdate } from './update/useAutoUpdate';
 import { TimerTray } from './timers/TimerTray';
 import { ScreensaverHost } from './screensaver/Screensaver';
 import { useScreensaverTrigger } from './screensaver/useScreensaverTrigger';
@@ -31,6 +32,7 @@ export function Dashboard() {
   const editing = useLayoutStore((s) => s.editing);
   const { setEditing } = useLayoutStore.getState();
   useWakeWordListener();
+  useAutoUpdate();
   useScreensaverTrigger();
   useFocusView();
 

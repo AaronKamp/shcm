@@ -11,6 +11,7 @@ Set things up in this order: Home Assistant first, since most features come thro
 - [Optional Home Assistant integrations](#optional-home-assistant-integrations)
 - [Screensaver photos](#screensaver-photos)
 - [Moving to another device (Backup & restore)](#moving-to-another-device-backup--restore)
+- [Automatic updates](#automatic-updates)
 - [Troubleshooting](#troubleshooting)
 
 ---
@@ -183,6 +184,29 @@ Instead of creating new keys and rebuilding your layout, copy everything with on
 The backup includes your layout and groups, hidden tiles, overlay groups, screensaver, media and Now Playing settings, dashboard name, wake word and voice settings, keyboard shortcuts, and all saved credentials. Running timers aren't included. One file can be restored on any number of devices.
 
 Keep the passphrase safe: it's the only way to open the file, and it can't be recovered. Anyone with the file and passphrase gets your API keys, so store the file like a password.
+
+---
+
+## Automatic updates
+
+Every push to `main` builds the Windows app on GitHub Actions and publishes it as the latest [GitHub release](https://github.com/AaronKamp/shcm/releases), numbered `<major>.<minor>.<build>` (the major and minor come from `src-tauri/tauri.conf.json`). The app checks for a new release 30 seconds after launch and every 30 minutes, downloads it in the background, and installs it when nobody is using it: no voice session, and the screensaver is on, the window is hidden to the tray, or there's been no input for 10 minutes. It then restarts by itself. **Settings → Updates** shows the version, the update status and a **Check now** button.
+
+Releases are signed with an updater key, and the app refuses any update that isn't. CI builds aren't Authenticode-signed (the certificate lives on your PC), so SmartScreen may warn on a fresh manual install; updates install without that prompt.
+
+**One-time setup:**
+
+1. On your PC, in the repository folder, create the updater key. Choose a password when asked:
+   ```
+   npx tauri signer generate -w "%USERPROFILE%\.tauri\shcm-updater.key"
+   ```
+   Keep the `.key` file and its password safe. If you lose them, installed copies can't be updated, and you'll have to reinstall by hand.
+2. In GitHub, open the repository's **Settings → Secrets and variables → Actions** and add two repository secrets:
+   - `TAURI_SIGNING_PRIVATE_KEY`: the contents of `shcm-updater.key`.
+   - `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`: its password.
+3. Put the contents of `shcm-updater.key.pub` (the public key) in `src-tauri/tauri.conf.json` at `plugins.updater.pubkey`, replacing `REPLACE_WITH_UPDATER_PUBLIC_KEY`, and push to `main`.
+4. When the **Release** workflow finishes, download the `…_x64-setup.exe` from the latest release and install it once by hand. Builds before 0.2 can't update themselves. If your current copy was installed from the `.msi`, uninstall it first so you don't end up with two.
+
+After that, every push to `main` reaches the app on its own. To build by hand without publishing, run `npx tauri build` as before.
 
 ---
 
