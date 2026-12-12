@@ -78,6 +78,10 @@ export function ScreensaverSettings({ onPreview }: { readonly onPreview: () => v
           <input type="checkbox" checked={s.clock24} onChange={(e) => updateScreensaver({ clock24: e.target.checked })} className="accent-accent" />
           24-hour clock
         </label>
+        <label className="flex items-center gap-1.5" title="Uses this device's front camera only while the screensaver shows. Frames stay on this device.">
+          <input type="checkbox" checked={s.cameraWake} onChange={(e) => updateScreensaver({ cameraWake: e.target.checked })} className="accent-accent" />
+          Wake when the camera sees movement
+        </label>
       </div>
 
       <PhotoSourcesField />

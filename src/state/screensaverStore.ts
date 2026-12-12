@@ -17,6 +17,8 @@ export interface ScreensaverSettings {
   readonly weather: string;
   /** 24-hour clock instead of 12-hour. */
   readonly clock24: boolean;
+  /** While the screensaver shows, watch this device's front camera and wake on movement. */
+  readonly cameraWake: boolean;
 }
 
 interface ScreensaverState extends ScreensaverSettings {
@@ -36,6 +38,7 @@ const DEFAULTS: ScreensaverSettings = {
   motionSensors: null,
   weather: '',
   clock24: false,
+  cameraWake: true,
 };
 
 const strings = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
@@ -59,6 +62,7 @@ const load = (): ScreensaverSettings => {
       motionSensors: Array.isArray(r['motionSensors']) ? strings(r['motionSensors']) : null,
       weather: typeof r['weather'] === 'string' ? r['weather'] : '',
       clock24: r['clock24'] === true,
+      cameraWake: r['cameraWake'] !== false,
     };
   } catch {
     return DEFAULTS;

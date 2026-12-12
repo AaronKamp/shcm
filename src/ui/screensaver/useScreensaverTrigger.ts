@@ -4,6 +4,7 @@ import { setScreensaverActive, useScreensaverStore } from '../../state/screensav
 import { useViewStore } from '../../state/viewStore';
 import { useVoiceStore } from '../../state/voiceStore';
 import { watchedSensors } from './sensors';
+import { useCameraWake } from './useCameraWake';
 
 const CHECK_MS = 10_000;
 const INPUT_EVENTS = ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart'] as const;
@@ -23,6 +24,7 @@ export function useScreensaverTrigger(): void {
   const lastMotion = useRef(0);
   // Entities update every few seconds; the idle timer reads sensors through a ref so it isn't reset.
   const motionOn = useRef(false);
+  useCameraWake();
 
   useEffect(() => {
     const onInput = (): void => {
