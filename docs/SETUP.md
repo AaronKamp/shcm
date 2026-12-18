@@ -206,6 +206,12 @@ Releases are signed with an updater key, and the app refuses any update that isn
 3. Put the contents of `shcm-updater.key.pub` (the public key) in `src-tauri/tauri.conf.json` at `plugins.updater.pubkey`, replacing `REPLACE_WITH_UPDATER_PUBLIC_KEY`, and push to `main`.
 4. When the **Release** workflow finishes, download the `…_x64-setup.exe` from the latest release and install it once by hand. Builds before 0.2 can't update themselves. If your current copy was installed from the `.msi`, uninstall it first so you don't end up with two.
 
+**Or let a script do it:** on the PC, download [`scripts/setup-surface.ps1`](../scripts/setup-surface.ps1) and run it as your normal user:
+```
+powershell -ExecutionPolicy Bypass -File .\setup-surface.ps1
+```
+It installs the latest release silently, clears the "downloaded from the internet" mark so SmartScreen doesn't block it, allows desktop apps to use the camera and microphone, and opens the app at sign-in. Options: `-SkipInstall` (configure the installed copy only), `-NoStartup`, `-NoLaunch`.
+
 After that, every push to `main` reaches the app on its own. To build by hand without publishing, run `npx tauri build` as before.
 
 ---
